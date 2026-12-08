@@ -1,5 +1,7 @@
 # sjPlot 2.9.0
 
+* Use `linewidth` instead of the deprecated `size` argument for line geoms and theme lines, so `plot_model()`, `plot_models()`, `plot_frq()`, diagnostic plots and `set_theme()` no longer trigger ggplot2 deprecation warnings. sjPlot now requires ggplot2 3.4.0 or later (#973).
+
 * Respect the bar outline size in `set_theme()`, including zero-width Likert bar outlines (#892).
 
 * Added `show.method` to `tab_corr()` to hide the correlation method footer (#974).

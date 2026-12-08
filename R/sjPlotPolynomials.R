@@ -232,7 +232,7 @@ sjp.poly <- function(
         method = "loess",
         color = loess.color,
         se = show.loess.ci,
-        size = geom.size
+        linewidth = geom.size
       )
   }
   # add curves for polynomials
