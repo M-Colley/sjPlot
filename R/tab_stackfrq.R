@@ -352,15 +352,26 @@ tab_stackfrq <- function(items,
   # -------------------------------------
   # replace class-attributes with inline-style-definitions
   # -------------------------------------
-  knitr <- gsub(tag.tdata, css.tdata, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.thead, css.thead, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.centeralign, css.centeralign, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.firsttablecol, css.firsttablecol, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.ncol, css.ncol, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.skewcol, css.skewcol, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.kurtcol, css.kurtcol, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.summary, css.summary, knitr, fixed = TRUE, useBytes = TRUE)
-  knitr <- gsub(tag.arc, css.arc, knitr, fixed = TRUE, useBytes = TRUE)
+  # only touch the style attributes, so variable labels containing a tag name
+  # (e.g. "search" contains "arc") are left unchanged
+  css.tags <- c(
+    stats::setNames(css.tdata, tag.tdata),
+    stats::setNames(css.thead, tag.thead),
+    stats::setNames(css.centeralign, tag.centeralign),
+    stats::setNames(css.firsttablecol, tag.firsttablecol),
+    stats::setNames(css.ncol, tag.ncol),
+    stats::setNames(css.skewcol, tag.skewcol),
+    stats::setNames(css.kurtcol, tag.kurtcol),
+    stats::setNames(css.summary, tag.summary),
+    stats::setNames(css.arc, tag.arc)
+  )
+  style.attr <- gregexpr("style=\"[^\"]*\"", knitr)
+  regmatches(knitr, style.attr) <- lapply(regmatches(knitr, style.attr), function(x) {
+    for (tg in names(css.tags)) {
+      x <- gsub(tg, css.tags[[tg]], x, fixed = TRUE, useBytes = TRUE)
+    }
+    x
+  })
   # -------------------------------------
   # remove spaces?
   # -------------------------------------

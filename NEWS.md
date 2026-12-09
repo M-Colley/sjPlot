@@ -1,5 +1,7 @@
 # sjPlot 2.9.0
 
+* `tab_stackfrq(alternate.rows = TRUE)` no longer replaces the text "arc" and other class names inside variable labels with CSS (#852).
+
 * `tab_model(show.fstat = TRUE)` now prints the F-statistic and its degrees of freedom for linear models (#642, #753, #785).
 
 * `plot_likert()` applies the label color and alpha from `set_theme()` to value labels (#775).
